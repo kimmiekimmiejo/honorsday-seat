@@ -127,6 +127,40 @@ button{cursor:pointer}
 .btn.red{background:var(--red);border-color:var(--red)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
 .btn:disabled{opacity:.4;cursor:default}
+.ov{padding:20px 18px 40px;background:var(--bg)}
+.ov[hidden]{display:none}
+.a-main[hidden]{display:none}
+.ov-h{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin:0 auto 14px;max-width:1240px}
+.ov-h h2{margin:0;font-size:22px}
+.ro .ov-tip{display:none}
+.ov-off{margin:16px 0 0 44px;color:var(--mute);font-size:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.ov-off span{display:inline-flex;gap:8px;align-items:center}.ov-off .btn{height:32px;padding:0 12px;font-size:13px}
+.ov-h p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.ov-h .btn{height:42px}
+.ov-h input{margin-left:auto;width:min(100%,280px);height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 12px;font-size:15px}
+.ov-g{min-width:1040px;max-width:1240px;margin:0 auto}
+.ov-stage{background:var(--blk);color:#e9e2d4;text-align:center;letter-spacing:.35em;font-weight:600;font-size:14px;padding:12px;border-radius:8px;margin:0 auto 14px;width:70%}
+.ov-r{display:grid;grid-template-columns:34px repeat(2,minmax(0,1fr)) 22px repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px;align-items:start}
+.ov-rn{font-size:12px;color:var(--mute);padding-top:12px;text-align:right}
+.ov-carpet{align-self:stretch;background:var(--red);border-radius:3px;margin:-10px 0}
+.ov-r:first-of-type .ov-carpet{margin-top:0}
+.ov-zones{grid-template-columns:34px repeat(2,minmax(0,1fr)) 22px repeat(2,minmax(0,1fr))}
+.ov-zones .ov-c:first-of-type{grid-column:2}.ov-zones .ov-c:last-of-type{grid-column:3}
+.ov-c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;cursor:pointer;min-height:64px}
+.ov-c:hover{border-color:var(--gold)}
+.ov-x{visibility:hidden}
+.ov-e{background:transparent;border-style:dashed}
+.ov-ch{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.ov-ch b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1;color:var(--red);font-weight:600}
+.ov-ch b.zn{font-family:inherit;font-size:15px;color:var(--gold2)}
+.ov-ch span{font-size:12px;color:var(--mute)}
+.ov-c ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.ov-c li{display:grid;grid-template-columns:16px auto minmax(0,1fr);gap:6px;align-items:baseline;font-size:12.5px;padding:2px 3px;border-radius:4px}
+.ov-c li i{font-style:normal;color:var(--mute);font-size:11px;text-align:right}
+.ov-c li b{font-weight:650;white-space:nowrap}
+.ov-c li span{color:var(--mute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-c li.hit{background:light-dark(#fff1c9,#4a3a12)}
+.ov-none{margin:4px 0;color:var(--mute);font-size:12.5px}
+.ro #bView{border-color:var(--gold)}
 .a-ro{width:100%;background:var(--gold);color:#111;font-size:13.5px;font-weight:600;padding:8px 18px;order:-1}
 .ro #bUndo,.ro #bAuto,.ro #bAdd,.ro #bMore,.ro #bExp,.ro #sbrm,.ro [data-frm],.ro .seat .x{display:none!important}
 .ro .pi,.ro .seat.full{cursor:pointer}
@@ -162,6 +196,14 @@ button{cursor:pointer}
 .a-map .v-num{fill:var(--ink);font-size:17px;font-weight:700}
 .a-map g[data-t]{cursor:pointer}
 .a-map g.cur .v-tab{stroke:var(--red);stroke-width:3}
+.a-map g[data-t]:not(.zn-g),.ov-c[data-t]{cursor:grab}
+.ro .a-map g[data-t],.ro .ov-c[data-t]{cursor:pointer}
+.a-map g.tdz .v-tab{fill:light-dark(#fff3dc,#2a2214);stroke:var(--gold);stroke-width:4}
+.a-map g.tsrc{opacity:.45}
+.ov-c.tdz{outline:3px solid var(--gold);outline-offset:2px;background:light-dark(#fff8e8,#2a2214)}
+.ov-c.tsrc{opacity:.45}
+.tghost{position:fixed;z-index:9999;pointer-events:none;background:var(--red);color:#fff;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:translate(14px,14px);white-space:nowrap}
+body.tdragging,body.tdragging *{cursor:grabbing!important;user-select:none}
 .a-map g.dz .v-tab{fill:light-dark(#fff3dc,#2a2214);stroke:var(--gold);stroke-width:3}
 .a-map g.full .v-num{fill:var(--gold2)}
 .a-map .v-cons{fill:light-dark(#f1e1b8,#3a3220);stroke:var(--gold2)}
@@ -209,6 +251,8 @@ button{cursor:pointer}
 .fx-head .num{font-size:76px;line-height:.9;font-weight:600;color:var(--gold)}
 .fx-head h2{margin:0;font-size:22px;font-weight:700}
 .fx-head p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.fx-n{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.fx-n select{height:34px;border:1px solid #3b3328;border-radius:8px;background:#1a1916;color:#efe6d2;padding:0 8px;font-size:14px}
 .fx-head p b{color:var(--gold);font-weight:700}
 .fx-nav{margin-left:auto;display:flex;gap:6px}
 .fx-nav button{width:48px;height:48px;border-radius:12px;border:1px solid #3a342b;background:#141414;color:#f3efe7;font-size:22px}
@@ -278,7 +322,7 @@ button{cursor:pointer}
 .a-load{position:fixed;inset:72px 0 0;background:color-mix(in srgb,var(--bg) 80%,transparent);display:grid;place-items:center;z-index:15;font-size:15px;color:var(--mute)}
 @media(max-width:1180px){.a-main{grid-template-columns:280px minmax(0,1fr);height:auto}.a-det{grid-column:1/-1;border-top:1px solid var(--line)}.a-col{overflow:visible}.a-list{max-height:70vh;overflow:auto}}
 @media(max-width:760px){.a-main{grid-template-columns:1fr}.a-top{position:static}.a-load{inset:0}}
-</style></head><body><div id="root"></div><script id="cfg" type="application/json">{"mode":"guest","event":{"title":"2026 MIDAS HONORS DAY","entrance":"bottomRight"},"showMates":true,"people":[{"id":"p001","k":"이형우","e":"Hyungwoo Lee","o":"마이다스그룹","t":"회장","tb":"7","st":1},{"id":"p002","k":"신미영","e":"Miyoung Shin","o":"경영전략실","t":"대표","tb":"8","st":3},{"id":"p003","k":"정선태","e":"Suntae Jeong","o":"신사옥추진실","t":"대표","tb":"11","st":2},{"id":"p004","k":"신대석","e":"Daeseock Shin","o":"the MAX TF","t":"대표","tb":"11","st":7},{"id":"p005","k":"최원호","e":"Wonho Choi","o":"자인기획실","t":"대표","tb":"11","st":5},{"id":"p006","k":"김재승","e":"Jaeseung Kim","o":"RPM추진실","t":"부문장","tb":"11","st":3},{"id":"p007","k":"이상호","e":"Sangho Lee","o":"SK추진실","t":"부문장","tb":"11","st":4},{"id":"p008","k":"이범근","e":"Beomkeun Lee","o":"태국지사(아시아사업팀)","t":"지사장/HPI","tb":"1","st":1},{"id":"p009","k":"이현수","e":"Hyunsu Lee","o":"유럽사업팀","t":"팀장","tb":"1","st":9},{"id":"p010","k":"신정호","e":"Jungho Shin","o":"일본법인","t":"법인장","tb":"6","st":6},{"id":"p011","k":"강올레그","e":"Oleg Kan","o":"러시아법인","t":"법인장","tb":"5","st":1},{"id":"p012","k":"김창범","e":"Changbum Kim","o":"호주법인","t":"법인장","tb":"5","st":3},{"id":"p013","k":"하르샤","e":"Harsha Tadavarthi","o":"호주법인","t":"핵심인재","tb":"5","st":4},{"id":"p014","k":"전상목","e":"Sangmok Jeon","o":"필리핀법인","t":"법인장","tb":"5","st":5},{"id":"p015","k":"이준호","e":"Junho Lee","o":"미주법인","t":"법인장","tb":"5","st":7},{"id":"p016","k":"박지훈","e":"Jihun Park","o":"미주법인","t":"프로","tb":"5","st":8},{"id":"p017","k":"라비","e":"Naga Ravi Kiran Anne","o":"인도법인","t":"법인장","tb":"2","st":8},{"id":"p018","k":"최동철","e":"Dongchul Choi","o":"일본법인","t":"법인 리더·핵심인재","tb":"6","st":8},{"id":"p019","k":"김재모","e":"Jaemo Kim","o":"일본법인","t":"법인 리더·핵심인재","tb":"6","st":7},{"id":"p020","k":"예고르","e":"Egor Desyatnikov","o":"러시아법인","t":"법인 리더·핵심인재","tb":"5","st":2},{"id":"p021","k":"최주현","e":"Juhyeon Choi","o":"필리핀법인","t":"법인 리더·핵심인재","tb":"5","st":6},{"id":"p022","k":"성종수","e":"Jongsu Sung","o":"중국법인","t":"법인 리더·핵심인재","tb":"6","st":1},{"id":"p023","k":"김원만","e":"Wonman Kim","o":"중국법인","t":"법인 리더·핵심인재","tb":"6","st":2},{"id":"p024","k":"난딥","e":"Nandeep Gohil","o":"인도법인","t":"법인 리더·핵심인재","tb":"2","st":2},{"id":"p025","k":"아시시","e":"Ashishi Loya","o":"인도법인","t":"법인 리더·핵심인재","tb":"2","st":7},{"id":"p026","k":"비샬","e":"Vishal Jagad","o":"인도법인","t":"본사 파견","tb":"2","st":4},{"id":"p027","k":"아프루바","e":"Apoorva Singh","o":"인도법인","t":"본사 파견","tb":"2","st":5},{"id":"p028","k":"안시카","e":"Anshika Chaudhary","o":"인도법인","t":"본사 파견","tb":"2","st":6},{"id":"p029","k":"니사르","e":"Nisarg Shah","o":"인도법인","t":"본사 파견","tb":"2","st":3},{"id":"p030","k":"라훌","e":"Rahul Vishwakarma","o":"인도법인","t":"본사 파견","tb":"2","st":1},{"id":"p031","k":"마헤시","e":"Maharshi Joshi","o":"인도법인","t":"본사 파견","tb":"2","st":9},{"id":"p032","k":"김기봉","e":"Kibong Kim","o":"신사옥추진실","t":"CP","tb":"3","st":6},{"id":"p033","k":"박태원","e":"Taewon Park","o":"신사옥추진실","t":"CP","tb":"3","st":7},{"id":"p034","k":"고희중","e":"Heejung Ko","o":"경영전략실","t":"CP","tb":"3","st":1},{"id":"p035","k":"이승현","e":"Seunghyun Lee","o":"RPM부문","t":"CP","tb":"9","st":1},{"id":"p036","k":"김병석","e":"Byungseok Kim","o":"경영전략실","t":"CP","tb":"3","st":3},{"id":"p037","k":"이현주","e":"Hyunju Lee","o":"경영전략실","t":"CP","tb":"3","st":2},{"id":"p038","k":"김제헌","e":"Jeheon Kim","o":"RPM부문","t":"CP","tb":"9","st":4},{"id":"p039","k":"윤승훈","e":"Seunghoon Yoon","o":"RPM부문","t":"CP","tb":"9","st":9},{"id":"p040","k":"김소록","e":"Sorok Kim","o":"경영전략실","t":"CP","tb":"21","st":1},{"id":"p041","k":"장대성","e":"Daesung Jang","o":"경영전략실","t":"CP","tb":"3","st":4},{"id":"p042","k":"김준영","e":"Junyoung Kim","o":"행복재무팀","t":"팀장","tb":"12","st":6},{"id":"p043","k":"윤성덕","e":"Sungduck Yun","o":"행복지원팀","t":"팀장","tb":"20","st":7},{"id":"p044","k":"홍기성","e":"Gisung Hong","o":"아시아사업팀","t":"팀장","tb":"1","st":3},{"id":"p045","k":"이현종","e":"Hyunjong Lee","o":"플랫폼기반 TF","t":"팀장","tb":"15","st":7},{"id":"p046","k":"박현재","e":"Hyunjae Park","o":"MX TF","t":"팀장","tb":"10","st":2},{"id":"p047","k":"이경태","e":"Gyungtae Lee","o":"전사 AX TF","t":"팀장","tb":"15","st":2},{"id":"p048","k":"이정빈","e":"Jungbin Lee","o":"ExD TF","t":"PD","tb":"12","st":3},{"id":"p049","k":"이병호","e":"Byoungho Lee","o":"역량개발 TF","t":"PD","tb":"4","st":2},{"id":"p050","k":"이상윤","e":"Sangyun Lee","o":"자인기획 TF","t":"PD","tb":"C","st":1},{"id":"p051","k":"박우주","e":"Wuju Park","o":"뉴잡다 TF","t":"PD","tb":"16","st":1},{"id":"p052","k":"하성우","e":"Sungwoo Ha","o":"FRS TF","t":"PD","tb":"12","st":9},{"id":"p053","k":"김현경","e":"Hyunkyung Kim","o":"자인기획 TF","t":"PD","tb":"3","st":8},{"id":"p054","k":"김채현","e":"Chaehyun Kim","o":"ExD TF","t":"PD","tb":"12","st":1},{"id":"p055","k":"허정우","e":"Jeongu Heo","o":"경영전략실","t":"PD","tb":"16","st":6},{"id":"p056","k":"김대윤","e":"Daeyoon Kim","o":"경영전략실","t":"PD","tb":"16","st":7},{"id":"p057","k":"김호영","e":"Hoyeong Kim","o":"행복인재팀","t":"PD","tb":"M","st":1},{"id":"p058","k":"이우철","e":"Woocheol Lee","o":"행복재무팀","t":"PD","tb":"12","st":7},{"id":"p059","k":"김진호","e":"Jinho Kim","o":"H.성과 TF","t":"PD","tb":"17","st":2},{"id":"p060","k":"천동영","e":"Dongyoung Cheon","o":"H.채용 TF","t":"PD","tb":"18","st":8},{"id":"p061","k":"송병규","e":"Byoungkyu Song","o":"공공사업 TF","t":"PD","tb":"17","st":3},{"id":"p062","k":"최동환","e":"Donghwan Choi","o":"성과사업 TF","t":"PD","tb":"18","st":2},{"id":"p063","k":"박주영","e":"Juyoung Park","o":"역검 TF","t":"PD","tb":"17","st":5},{"id":"p064","k":"양성우","e":"Seongwoo Yang","o":"채용고객가치 TF","t":"PD","tb":"17","st":1},{"id":"p065","k":"이태원","e":"Taewon Lee","o":"채용신규사업 TF","t":"PD","tb":"17","st":7},{"id":"p066","k":"서남일","e":"Namil Seo","o":"SK부문","t":"PD","tb":"18","st":1},{"id":"p067","k":"김성인","e":"Seongin Kim","o":"inAX TF","t":"PD","tb":"4","st":8},{"id":"p068","k":"박의로운","e":"Euiroun Park","o":"inAX TF","t":"PD","tb":"3","st":5},{"id":"p069","k":"강현규","e":"Hyunkyu Kang","o":"ENR TF","t":"PD","tb":"14","st":1},{"id":"p070","k":"신의균","e":"Euigyun Shin","o":"건축사업팀","t":"PD","tb":"13","st":8},{"id":"p071","k":"정대교","e":"Daegyo Jung","o":"구조사업팀","t":"PD","tb":"13","st":7},{"id":"p072","k":"윤영환","e":"Younghwan Yoon","o":"기계사업팀","t":"PD","tb":"13","st":1},{"id":"p073","k":"이혜연","e":"Hyeyeon Lee","o":"기술기획팀","t":"PD","tb":"9","st":5},{"id":"p074","k":"김용수","e":"Yongsu Kim","o":"모티브개발팀","t":"PD","tb":"13","st":4},{"id":"p075","k":"이의현","e":"Uihyun Lee","o":"웹서비스개발팀","t":"PD","tb":"13","st":5},{"id":"p076","k":"강소라","e":"Sora Kang","o":"지반사업 TF","t":"PD","tb":"13","st":9},{"id":"p077","k":"장훈","e":"Hun Jang","o":"MX TF","t":"PD","tb":"10","st":8},{"id":"p078","k":"김현","e":"Hyun Kim","o":"RPM부문","t":"PD","tb":"9","st":2},{"id":"p079","k":"김민태","e":"Mintae Kim","o":"RPM부문","t":"PD","tb":"9","st":6},{"id":"p080","k":"이승민","e":"Seungmin Lee","o":"남부사업 TF","t":"PD","tb":"13","st":6},{"id":"p081","k":"최영호","e":"Youngho Choi","o":"아시아사업팀","t":"PD","tb":"1","st":4},{"id":"p082","k":"안계명","e":"Kyemyung An","o":"아시아사업팀","t":"PD","tb":"1","st":2},{"id":"p083","k":"양재석","e":"Jaeseok Yang","o":"유럽사업팀","t":"PD","tb":"1","st":8},{"id":"p084","k":"한용호","e":"Yongho Han","o":"자인기획 TF","t":"프로","tb":"3","st":9},{"id":"p085","k":"박가영","e":"Kayoung Park","o":"경영전략실","t":"프로","tb":"C","st":2},{"id":"p086","k":"이미지","e":"Miji Lee","o":"ExD TF","t":"프로","tb":"C","st":4},{"id":"p087","k":"윤주오","e":"Juoh Yun","o":"경영전략실","t":"프로","tb":"16","st":9},{"id":"p088","k":"김민수","e":"Minsu Kim","o":"행복재무팀","t":"프로","tb":"12","st":8},{"id":"p089","k":"김상동","e":"Sangdong Kim","o":"H.채용 TF","t":"프로","tb":"18","st":7},{"id":"p090","k":"오경석","e":"Kyeongseok Oh","o":"성과사업 TF","t":"프로","tb":"18","st":3},{"id":"p091","k":"이정호","e":"Jungho Lee","o":"채용고객가치 TF","t":"프로","tb":"17","st":9},{"id":"p092","k":"임찬양","e":"Chanyang Lim","o":"채용고객가치 TF","t":"프로","tb":"17","st":8},{"id":"p093","k":"김하늘","e":"Haneul Kim","o":"채용신규사업 TF","t":"프로","tb":"17","st":6},{"id":"p094","k":"김미연","e":"Meeyeon Kim","o":"전사 AX TF","t":"프로","tb":"15","st":3},{"id":"p095","k":"정원태","e":"Wontae Jeong","o":"inAX TF","t":"프로","tb":"4","st":7},{"id":"p096","k":"남혜민","e":"Hyemin Nam","o":"inAX TF","t":"프로","tb":"4","st":9},{"id":"p097","k":"정종욱","e":"Jonguk Jeong","o":"뉴잡다 TF","t":"프로","tb":"16","st":2},{"id":"p098","k":"정선웅","e":"Sunwoong Jung","o":"뉴잡다 TF","t":"프로","tb":"16","st":4},{"id":"p099","k":"안가온","e":"Gaon An","o":"뉴잡다 TF","t":"프로","tb":"16","st":3},{"id":"p100","k":"이현우","e":"Hyunwoo Lee","o":"역량개발 TF","t":"프로","tb":"4","st":4},{"id":"p101","k":"변창언","e":"Changeon Byun","o":"MX TF","t":"프로","tb":"10","st":4},{"id":"p102","k":"고종혁","e":"Jonghyuk Ko","o":"MX TF","t":"프로","tb":"10","st":7},{"id":"p103","k":"강희용","e":"Huiyong Kang","o":"RPM부문","t":"프로","tb":"9","st":8},{"id":"p104","k":"신상준","e":"Sangjun Shin","o":"기계사업팀","t":"프로","tb":"13","st":2},{"id":"p105","k":"김현덕","e":"Hyundeok Kim","o":"MX TF","t":"프로","tb":"10","st":1},{"id":"p106","k":"권정우","e":"Jeongwoo Kwon","o":"설계개발팀","t":"프로","tb":"14","st":4},{"id":"p107","k":"이흥선","e":"Heungson Lee","o":"전사 AX TF","t":"프로","tb":"15","st":1},{"id":"p108","k":"양희윤","e":"Heeyun Yang","o":"ExD TF","t":"프로","tb":"12","st":2},{"id":"p109","k":"계해범","e":"Haebum Kye","o":"뉴잡다 TF","t":"프로","tb":"16","st":5},{"id":"p110","k":"문용성","e":"Yongseong Moon","o":"플랫폼기반 TF","t":"프로","tb":"15","st":8},{"id":"p111","k":"문준기","e":"Junki Mun","o":"플랫폼기반 TF","t":"프로","tb":"15","st":9},{"id":"p112","k":"최배성","e":"Baesung Choi","o":"설계개발팀","t":"프로","tb":"14","st":5},{"id":"p113","k":"선종복","e":"Jongbock Seon","o":"전사 AX TF","t":"프로","tb":"15","st":4},{"id":"p114","k":"박진우","e":"Jinwoo Park","o":"전사 AX TF","t":"프로","tb":"15","st":5},{"id":"p115","k":"정진상","e":"Jinsang Chung","o":"엔솔개발팀","t":"프로","tb":"14","st":7},{"id":"p116","k":"이대근","e":"Daekeun Lee","o":"기술기획팀","t":"프로","tb":"9","st":3},{"id":"p117","k":"박시형","e":"Sihyong Park","o":"MX TF","t":"프로","tb":"10","st":3},{"id":"p118","k":"이은경","e":"Eunkyung Lee","o":"설계개발팀","t":"프로","tb":"14","st":6},{"id":"p119","k":"변경민","e":"Kyungmin Byun","o":"성과사업 TF","t":"프로","tb":"18","st":4},{"id":"p120","k":"윤장호","e":"Jangho Yun","o":"엔솔개발팀","t":"프로","tb":"14","st":8},{"id":"p121","k":"이상빈","e":"Sangbin Lee","o":"inAX TF","t":"프로","tb":"4","st":1},{"id":"p122","k":"임승규","e":"Seungkyu Lim","o":"아시아사업팀","t":"프로","tb":"1","st":7},{"id":"p123","k":"손준걸","e":"Dennis Son","o":"아시아사업팀","t":"프로","tb":"1","st":5},{"id":"p124","k":"맹상건","e":"Sanggeon Maeng","o":"전사 AX TF","t":"프로","tb":"15","st":6},{"id":"p125","k":"길종호","e":"Jongho Gil","o":"경영전략실","t":"프로","tb":"16","st":8},{"id":"p126","k":"박지훈","e":"Jihun Park","o":"SK부문","t":"프로","tb":"18","st":9},{"id":"p127","k":"김종성","e":"Jongseong Kim","o":"기계사업팀","t":"프로","tb":"13","st":3},{"id":"p128","k":"서기홍","e":"Kihong Seo","o":"엔솔개발팀","t":"프로","tb":"14","st":2},{"id":"p129","k":"정향희","e":"Hyanghee Jung","o":"엔솔개발팀","t":"프로","tb":"14","st":3},{"id":"p130","k":"박혜린","e":"Hyerin Park","o":"역량개발 TF","t":"프로","tb":"4","st":3},{"id":"p131","k":"강기훈","e":"Kihun Kang","o":"ENR TF","t":"프로","tb":"14","st":9},{"id":"p132","k":"고동진","e":"","o":"국민의힘","t":"의원","tb":"7","st":2},{"id":"p133","k":"최진환","e":"","o":"펑션베이","t":"대표","tb":"8","st":1},{"id":"p134","k":"김학훈","e":"","o":"날리지큐브","t":"대표","tb":"8","st":8},{"id":"p135","k":"장인수","e":"","o":"이노에이엑스","t":"대표","tb":"8","st":9},{"id":"p136","k":"송홍기","e":"","o":"사이버네틱스","t":"대표","tb":"8","st":4},{"id":"p137","k":"김대형","e":"","o":"클래스유","t":"대표","tb":"8","st":5},{"id":"p138","k":"정병석","e":"","o":"아름다운 서당","t":"이사장","tb":"7","st":4},{"id":"p139","k":"임성수","e":"","o":"경희대","t":"교수","tb":"7","st":7},{"id":"p140","k":"조영덕","e":"","o":"자연과헴프","t":"대표","tb":"8","st":6},{"id":"p141","k":"허성원","e":"","o":"한국변리사협회","t":"대표","tb":"7","st":5},{"id":"p142","k":"고영하","e":"","o":"한국엔젤투자협회","t":"회장","tb":"7","st":3},{"id":"p143","k":"나종호","e":"","o":"한국강소기업협회","t":"부회장","tb":"7","st":6},{"id":"p144","k":"이인숙","e":"","o":"미래학교자치연구소","t":"소장","tb":"7","st":8},{"id":"p145","k":"이경일","e":"","o":"솔트룩스","t":"대표","tb":"8","st":7},{"id":"p146","k":"이헌숙","e":"","o":"미화","t":"프로","tb":"20","st":2},{"id":"p147","k":"고성자","e":"","o":"미화","t":"여사","tb":"20","st":3},{"id":"p148","k":"신광순","e":"","o":"미화","t":"여사","tb":"20","st":1},{"id":"p149","k":"이준영","e":"","o":"현송","t":"팀장","tb":"20","st":8},{"id":"p150","k":"양재민","e":"","o":"현송","t":"부주방장","tb":"20","st":9},{"id":"p151","k":"전수진","e":"","o":"현송","t":"지배인","tb":"20","st":4},{"id":"p152","k":"박성은","e":"Seongeun Park","o":"자인기획 TF","t":"프로","tb":"M","st":2},{"id":"p153","k":"김요셉","e":"Yoseb Kim","o":"경영전략실","t":"프로","tb":"C","st":3},{"id":"p154","k":"이규정","e":"Kyujung Lee","o":"행복인재팀","t":"프로","tb":"19","st":1},{"id":"p155","k":"마영준","e":"Youngjun Ma","o":"행복인재팀","t":"프로","tb":"19","st":2},{"id":"p156","k":"김미진","e":"Mijin Kim","o":"행복인재팀","t":"프로","tb":"19","st":3},{"id":"p157","k":"장승혁","e":"Seunghyeok Jang","o":"행복인재팀","t":"프로","tb":"19","st":4},{"id":"p158","k":"천유정","e":"Yoojeong Cheon","o":"행복인재팀","t":"프로","tb":"19","st":9},{"id":"p159","k":"이진오","e":"Jinoh Lee","o":"행복인재팀","t":"프로","tb":"19","st":8},{"id":"p160","k":"안재우","e":"Jaewoo Ahn","o":"행복지원팀","t":"프로","tb":"20","st":6},{"id":"p161","k":"송우현","e":"Woohyun Song","o":"ExD TF","t":"프로","tb":"12","st":4},{"id":"p162","k":"박지호","e":"Jiho Park","o":"ExD TF","t":"프로","tb":"12","st":5},{"id":"p163","k":"조성진","e":"Sungjin Jo","o":"RPM부문","t":"프로","tb":"6","st":9},{"id":"p164","k":"민의진","e":"Uijin Min","o":"RPM부문","t":"프로","tb":"5","st":9},{"id":"p167","k":"라소담","e":"Sodam Ra","o":"자인기획실","t":"프로","tb":"7","st":9},{"id":"p168","k":"김지우","e":"Jiwoo Kim","o":"자인기획실","t":"프로","tb":"11","st":6},{"id":"xmxse5tml0","k":"김성현","e":"","o":"","t":"팀장","tb":"8","st":2},{"id":"xmxsl4f2k0","k":"펑하이쥔","e":"Peng Haijun","o":"중국법인","t":"","tb":"6","st":3},{"id":"xmxsl4f2l1","k":"공신","e":"Gong Xing","o":"중국법인","t":"","tb":"6","st":4},{"id":"xmxsl4f2l2","k":"캉신타이","e":"Kang Xintai","o":"중국법인","t":"","tb":"6","st":5},{"id":"xmxyeckqq0","k":"이승진","e":"Seungjin Lee","o":"MX TF","t":"프로","tb":"10","st":9},{"id":"xmxyeckqq1","k":"박상렬","e":"Sangryul Park","o":"기술기획팀","t":"프로","tb":"9","st":7},{"id":"xmxyfsi490","k":"조현준","e":"Hyunjoon Jo","o":"공공사업 TF","t":"프로","tb":"17","st":4}]}</script><script id="app">
+</style></head><body><div id="root"></div><script id="cfg" type="application/json">{"mode":"guest","sizes":{"12":10,"6":10,"8":10},"off":["22","21"],"labels":{"19":"20","20":"19"},"event":{"title":"2026 MIDAS HONORS DAY","entrance":"bottomRight"},"showMates":true,"people":[{"id":"p001","k":"이형우","e":"Hyungwoo Lee","o":"마이다스그룹","t":"회장","tb":"7","st":1},{"id":"p002","k":"신미영","e":"Miyoung Shin","o":"경영전략실","t":"대표","tb":"8","st":1},{"id":"p003","k":"정선태","e":"Suntae Jeong","o":"신사옥추진실","t":"대표","tb":"3","st":1},{"id":"p004","k":"신대석","e":"Daeseock Shin","o":"MX TF","t":"대표","tb":"9","st":1},{"id":"p005","k":"최원호","e":"Wonho Choi","o":"자인기획실","t":"대표","tb":"8","st":4},{"id":"p006","k":"김재승","e":"Jaeseung Kim","o":"RPM추진실","t":"부문장","tb":"10","st":1},{"id":"p007","k":"이상호","e":"Sangho Lee","o":"SK추진실","t":"부문장","tb":"1","st":1},{"id":"p008","k":"이범근","e":"Beomkeun Lee","o":"태국지사(아시아사업팀)","t":"지사장/HPI","tb":"4","st":7},{"id":"p009","k":"이현수","e":"Hyunsu Lee","o":"유럽사업팀","t":"팀장","tb":"4","st":9},{"id":"p010","k":"신정호","e":"Jungho Shin","o":"일본법인","t":"법인장","tb":"3","st":2},{"id":"p011","k":"강올레그","e":"Oleg Kan","o":"러시아법인","t":"법인장","tb":"6","st":1},{"id":"p012","k":"김창범","e":"Changbum Kim","o":"호주법인","t":"법인장","tb":"6","st":7},{"id":"p013","k":"하르샤","e":"Harsha Tadavarthi","o":"호주법인","t":"핵심인재","tb":"6","st":8},{"id":"p014","k":"전상목","e":"Sangmok Jeon","o":"필리핀법인","t":"법인장","tb":"6","st":5},{"id":"p015","k":"이준호","e":"Junho Lee","o":"미주법인","t":"법인장","tb":"6","st":3},{"id":"p016","k":"박지훈","e":"Jihun Park","o":"미주법인","t":"프로","tb":"6","st":4},{"id":"p017","k":"라비","e":"Naga Ravi Kiran Anne","o":"인도법인","t":"법인장","tb":"2","st":1},{"id":"p018","k":"최동철","e":"Dongchul Choi","o":"일본법인","t":"법인 리더·핵심인재","tb":"3","st":3},{"id":"p019","k":"김재모","e":"Jaemo Kim","o":"일본법인","t":"법인 리더·핵심인재","tb":"3","st":4},{"id":"p020","k":"예고르","e":"Egor Desyatnikov","o":"러시아법인","t":"법인 리더·핵심인재","tb":"6","st":2},{"id":"p021","k":"최주현","e":"Juhyeon Choi","o":"필리핀법인","t":"법인 리더·핵심인재","tb":"6","st":6},{"id":"p022","k":"성종수","e":"Jongsu Sung","o":"중국법인","t":"법인 리더·핵심인재","tb":"3","st":9},{"id":"p023","k":"김원만","e":"Wonman Kim","o":"중국법인","t":"법인 리더·핵심인재","tb":"3","st":8},{"id":"p024","k":"난딥","e":"Nandeep Gohil","o":"인도법인","t":"법인 리더·핵심인재","tb":"2","st":9},{"id":"p025","k":"아시시","e":"Ashishi Loya","o":"인도법인","t":"법인 리더·핵심인재","tb":"2","st":2},{"id":"p026","k":"비샬","e":"Vishal Jagad","o":"인도법인","t":"본사 파견","tb":"2","st":4},{"id":"p027","k":"아프루바","e":"Apoorva Singh","o":"인도법인","t":"본사 파견","tb":"2","st":5},{"id":"p028","k":"안시카","e":"Anshika Chaudhary","o":"인도법인","t":"본사 파견","tb":"2","st":6},{"id":"p029","k":"니사르","e":"Nisarg Shah","o":"인도법인","t":"본사 파견","tb":"2","st":3},{"id":"p030","k":"라훌","e":"Rahul Vishwakarma","o":"인도법인","t":"본사 파견","tb":"2","st":8},{"id":"p031","k":"마헤시","e":"Maharshi Joshi","o":"인도법인","t":"본사 파견","tb":"2","st":7},{"id":"p032","k":"김기봉","e":"Kibong Kim","o":"신사옥추진실","t":"CP","tb":"11","st":3},{"id":"p033","k":"박태원","e":"Taewon Park","o":"신사옥추진실","t":"CP","tb":"11","st":4},{"id":"p034","k":"고희중","e":"Heejung Ko","o":"경영전략실","t":"CP","tb":"11","st":1},{"id":"p035","k":"이승현","e":"Seunghyun Lee","o":"RPM부문","t":"CP","tb":"10","st":8},{"id":"p036","k":"김병석","e":"Byungseok Kim","o":"경영전략실","t":"CP"},{"id":"p037","k":"이현주","e":"Hyunju Lee","o":"경영전략실","t":"CP","tb":"12","st":1},{"id":"p038","k":"김제헌","e":"Jeheon Kim","o":"RPM부문","t":"CP","tb":"10","st":3},{"id":"p039","k":"윤승훈","e":"Seunghoon Yoon","o":"RPM부문","t":"CP","tb":"10","st":2},{"id":"p040","k":"김소록","e":"Sorok Kim","o":"경영전략실","t":"CP","tb":"C","st":1},{"id":"p041","k":"장대성","e":"Daesung Jang","o":"경영전략실","t":"CP","tb":"12","st":8},{"id":"p042","k":"김준영","e":"Junyoung Kim","o":"행복재무팀","t":"팀장","tb":"15","st":9},{"id":"p043","k":"윤성덕","e":"Sungduck Yun","o":"행복지원팀","t":"팀장","tb":"20","st":1},{"id":"p044","k":"홍기성","e":"Gisung Hong","o":"아시아사업팀","t":"팀장","tb":"4","st":1},{"id":"p045","k":"이현종","e":"Hyunjong Lee","o":"플랫폼기반 TF","t":"팀장","tb":"15","st":1},{"id":"p046","k":"박현재","e":"Hyunjae Park","o":"MX TF","t":"팀장","tb":"9","st":3},{"id":"p047","k":"이경태","e":"Gyungtae Lee","o":"전사 AX TF","t":"팀장","tb":"18","st":1},{"id":"p048","k":"이정빈","e":"Jungbin Lee","o":"ExD TF","t":"PD","tb":"17","st":1},{"id":"p049","k":"이병호","e":"Byoungho Lee","o":"역량개발 TF","t":"PD","tb":"12","st":9},{"id":"p050","k":"이상윤","e":"Sangyun Lee","o":"자인기획 TF","t":"PD","tb":"C","st":4},{"id":"p051","k":"박우주","e":"Wuju Park","o":"뉴잡다 TF","t":"PD","tb":"12","st":7},{"id":"p052","k":"하성우","e":"Sungwoo Ha","o":"FRS TF","t":"PD","tb":"16","st":3},{"id":"p053","k":"김현경","e":"Hyunkyung Kim","o":"자인기획 TF","t":"PD","tb":"17","st":7},{"id":"p054","k":"김채현","e":"Chaehyun Kim","o":"ExD TF","t":"PD","tb":"17","st":9},{"id":"p055","k":"허정우","e":"Jeongu Heo","o":"경영전략실","t":"PD","tb":"11","st":9},{"id":"p056","k":"김대윤","e":"Daeyoon Kim","o":"경영전략실","t":"PD","tb":"11","st":2},{"id":"p057","k":"김호영","e":"Hoyeong Kim","o":"행복인재팀","t":"PD","tb":"M","st":1},{"id":"p058","k":"이우철","e":"Woocheol Lee","o":"행복재무팀","t":"PD","tb":"15","st":8},{"id":"p059","k":"김진호","e":"Jinho Kim","o":"H.성과 TF","t":"PD","tb":"5","st":6},{"id":"p060","k":"천동영","e":"Dongyoung Cheon","o":"H.채용 TF","t":"PD","tb":"1","st":8},{"id":"p061","k":"송병규","e":"Byoungkyu Song","o":"공공사업 TF","t":"PD","tb":"5","st":5},{"id":"p062","k":"최동환","e":"Donghwan Choi","o":"성과사업 TF","t":"PD","tb":"1","st":3},{"id":"p063","k":"박주영","e":"Juyoung Park","o":"역검 TF","t":"PD","tb":"5","st":7},{"id":"p064","k":"양성우","e":"Seongwoo Yang","o":"채용고객가치 TF","t":"PD","tb":"5","st":2},{"id":"p065","k":"이태원","e":"Taewon Lee","o":"채용신규사업 TF","t":"PD","tb":"5","st":9},{"id":"p066","k":"서남일","e":"Namil Seo","o":"SK부문","t":"PD","tb":"1","st":9},{"id":"p067","k":"김성인","e":"Seongin Kim","o":"inAX TF","t":"PD","tb":"16","st":1},{"id":"p068","k":"박의로운","e":"Euiroun Park","o":"inAX TF","t":"PD","tb":"16","st":2},{"id":"p069","k":"강현규","e":"Hyunkyu Kang","o":"ENR TF","t":"PD","tb":"6","st":10},{"id":"p070","k":"신의균","e":"Euigyun Shin","o":"건축사업팀","t":"PD","tb":"13","st":8},{"id":"p071","k":"정대교","e":"Daegyo Jung","o":"구조사업팀","t":"PD","tb":"13","st":7},{"id":"p072","k":"윤영환","e":"Younghwan Yoon","o":"기계사업팀","t":"PD","tb":"13","st":1},{"id":"p073","k":"이혜연","e":"Hyeyeon Lee","o":"기술기획팀","t":"PD","tb":"10","st":5},{"id":"p074","k":"김용수","e":"Yongsu Kim","o":"모티브개발팀","t":"PD","tb":"13","st":4},{"id":"p075","k":"이의현","e":"Uihyun Lee","o":"웹서비스개발팀","t":"PD","tb":"13","st":5},{"id":"p076","k":"강소라","e":"Sora Kang","o":"지반사업 TF","t":"PD","tb":"13","st":6},{"id":"p077","k":"장훈","e":"Hun Jang","o":"MX TF","t":"PD","tb":"9","st":9},{"id":"p078","k":"김현","e":"Hyun Kim","o":"RPM부문","t":"PD","tb":"10","st":9},{"id":"p079","k":"김민태","e":"Mintae Kim","o":"RPM부문","t":"PD","tb":"10","st":7},{"id":"p080","k":"이승민","e":"Seungmin Lee","o":"남부사업 TF","t":"PD","tb":"13","st":9},{"id":"p081","k":"최영호","e":"Youngho Choi","o":"아시아사업팀","t":"PD","tb":"4","st":2},{"id":"p082","k":"안계명","e":"Kyemyung An","o":"아시아사업팀","t":"PD","tb":"4","st":3},{"id":"p083","k":"양재석","e":"Jaeseok Yang","o":"유럽사업팀","t":"PD","tb":"4","st":8},{"id":"p084","k":"한용호","e":"Yongho Han","o":"자인기획 TF","t":"프로","tb":"17","st":5},{"id":"p085","k":"박가영","e":"Kayoung Park","o":"경영전략실","t":"프로","tb":"C","st":2},{"id":"p086","k":"이미지","e":"Miji Lee","o":"ExD TF","t":"프로","tb":"17","st":8},{"id":"p087","k":"윤주오","e":"Juoh Yun","o":"경영전략실","t":"프로","tb":"11","st":7},{"id":"p088","k":"김민수","e":"Minsu Kim","o":"행복재무팀","t":"프로","tb":"15","st":7},{"id":"p089","k":"김상동","e":"Sangdong Kim","o":"H.채용 TF","t":"프로","tb":"1","st":7},{"id":"p090","k":"오경석","e":"Kyeongseok Oh","o":"성과사업 TF","t":"프로","tb":"1","st":5},{"id":"p091","k":"이정호","e":"Jungho Lee","o":"채용고객가치 TF","t":"프로","tb":"5","st":1},{"id":"p092","k":"임찬양","e":"Chanyang Lim","o":"채용고객가치 TF","t":"프로","tb":"5","st":3},{"id":"p093","k":"김하늘","e":"Haneul Kim","o":"채용신규사업 TF","t":"프로","tb":"5","st":8},{"id":"p094","k":"김미연","e":"Meeyeon Kim","o":"전사 AX TF","t":"프로","tb":"18","st":9},{"id":"p095","k":"정원태","e":"Wontae Jeong","o":"inAX TF","t":"프로","tb":"16","st":9},{"id":"p096","k":"남혜민","e":"Hyemin Nam","o":"inAX TF","t":"프로","tb":"16","st":7},{"id":"p097","k":"정종욱","e":"Jonguk Jeong","o":"뉴잡다 TF","t":"프로","tb":"12","st":5},{"id":"p098","k":"정선웅","e":"Sunwoong Jung","o":"뉴잡다 TF","t":"프로","tb":"12","st":4},{"id":"p099","k":"안가온","e":"Gaon An","o":"뉴잡다 TF","t":"프로","tb":"12","st":6},{"id":"p100","k":"이현우","e":"Hyunwoo Lee","o":"역량개발 TF","t":"프로","tb":"12","st":2},{"id":"p101","k":"변창언","e":"Changeon Byun","o":"MX TF","t":"프로","tb":"9","st":5},{"id":"p102","k":"고종혁","e":"Jonghyuk Ko","o":"MX TF","t":"프로","tb":"9","st":7},{"id":"p103","k":"강희용","e":"Huiyong Kang","o":"RPM부문","t":"프로","tb":"19","st":7},{"id":"p104","k":"신상준","e":"Sangjun Shin","o":"기계사업팀","t":"프로","tb":"13","st":2},{"id":"p105","k":"김현덕","e":"Hyundeok Kim","o":"MX TF","t":"프로","tb":"9","st":4},{"id":"p106","k":"권정우","e":"Jeongwoo Kwon","o":"설계개발팀","t":"프로","tb":"14","st":4},{"id":"p107","k":"이흥선","e":"Heungson Lee","o":"전사 AX TF","t":"프로","tb":"18","st":7},{"id":"p108","k":"양희윤","e":"Heeyun Yang","o":"ExD TF","t":"프로","tb":"17","st":2},{"id":"p109","k":"계해범","e":"Haebum Kye","o":"뉴잡다 TF","t":"프로","tb":"12","st":10},{"id":"p110","k":"문용성","e":"Yongseong Moon","o":"플랫폼기반 TF","t":"프로","tb":"15","st":3},{"id":"p111","k":"문준기","e":"Junki Mun","o":"플랫폼기반 TF","t":"프로","tb":"15","st":2},{"id":"p112","k":"최배성","e":"Baesung Choi","o":"설계개발팀","t":"프로","tb":"14","st":1},{"id":"p113","k":"선종복","e":"Jongbock Seon","o":"전사 AX TF","t":"프로","tb":"18","st":2},{"id":"p114","k":"박진우","e":"Jinwoo Park","o":"전사 AX TF","t":"프로","tb":"18","st":8},{"id":"p115","k":"정진상","e":"Jinsang Chung","o":"엔솔개발팀","t":"프로","tb":"14","st":8},{"id":"p116","k":"이대근","e":"Daekeun Lee","o":"기술기획팀","t":"프로","tb":"10","st":4},{"id":"p117","k":"박시형","e":"Sihyong Park","o":"MX TF","t":"프로","tb":"9","st":2},{"id":"p118","k":"이은경","e":"Eunkyung Lee","o":"설계개발팀","t":"프로","tb":"14","st":9},{"id":"p119","k":"변경민","e":"Kyungmin Byun","o":"성과사업 TF","t":"프로","tb":"1","st":4},{"id":"p120","k":"윤장호","e":"Jangho Yun","o":"엔솔개발팀","t":"프로","tb":"14","st":7},{"id":"p121","k":"이상빈","e":"Sangbin Lee","o":"inAX TF","t":"프로","tb":"16","st":8},{"id":"p122","k":"임승규","e":"Seungkyu Lim","o":"아시아사업팀","t":"프로","tb":"4","st":5},{"id":"p123","k":"손준걸","e":"Dennis Son","o":"아시아사업팀","t":"프로","tb":"4","st":4},{"id":"p124","k":"맹상건","e":"Sanggeon Maeng","o":"전사 AX TF","t":"프로","tb":"18","st":3},{"id":"p125","k":"길종호","e":"Jongho Gil","o":"경영전략실","t":"프로","tb":"11","st":8},{"id":"p126","k":"박지훈","e":"Jihun Park","o":"SK부문","t":"프로","tb":"1","st":2},{"id":"p127","k":"김종성","e":"Jongseong Kim","o":"기계사업팀","t":"프로","tb":"13","st":3},{"id":"p128","k":"서기홍","e":"Kihong Seo","o":"엔솔개발팀","t":"프로","tb":"14","st":2},{"id":"p129","k":"정향희","e":"Hyanghee Jung","o":"엔솔개발팀","t":"프로","tb":"14","st":3},{"id":"p130","k":"박혜린","e":"Hyerin Park","o":"역량개발 TF","t":"프로","tb":"12","st":3},{"id":"p131","k":"강기훈","e":"Kihun Kang","o":"ENR TF","t":"프로","tb":"6","st":9},{"id":"p132","k":"고동진","e":"","o":"국민의힘","t":"의원","tb":"7","st":2},{"id":"p133","k":"최진환","e":"","o":"펑션베이","t":"대표","tb":"7","st":5},{"id":"p134","k":"김학훈","e":"","o":"날리지큐브","t":"대표","tb":"7","st":7},{"id":"p135","k":"장인수","e":"","o":"이노에이엑스","t":"대표","tb":"7","st":8},{"id":"p136","k":"송홍기","e":"","o":"사이버네틱스","t":"대표","tb":"8","st":9},{"id":"p137","k":"김대형","e":"","o":"클래스유","t":"대표","tb":"8","st":8},{"id":"p138","k":"정병석","e":"","o":"아름다운 서당","t":"이사장","tb":"7","st":4},{"id":"p139","k":"임성수","e":"","o":"경희대","t":"교수","tb":"7","st":6},{"id":"p140","k":"조영덕","e":"","o":"자연과헴프","t":"대표","tb":"8","st":6},{"id":"p141","k":"허성원","e":"","o":"한국변리사협회","t":"대표","tb":"8","st":7},{"id":"p142","k":"고영하","e":"","o":"한국엔젤투자협회","t":"회장","tb":"7","st":3},{"id":"p143","k":"나종호","e":"","o":"한국강소기업협회","t":"부회장","tb":"8","st":3},{"id":"p144","k":"이인숙","e":"","o":"미래학교자치연구소","t":"소장","tb":"8","st":5},{"id":"p145","k":"이경일","e":"","o":"솔트룩스","t":"대표","tb":"8","st":2},{"id":"p146","k":"이헌숙","e":"","o":"미화","t":"프로","tb":"20","st":2},{"id":"p147","k":"고성자","e":"","o":"미화","t":"여사","tb":"20","st":3},{"id":"p148","k":"신광순","e":"","o":"미화","t":"여사","tb":"20","st":4},{"id":"p149","k":"이준영","e":"","o":"현송","t":"팀장","tb":"20","st":8},{"id":"p150","k":"양재민","e":"","o":"현송","t":"부주방장","tb":"20","st":7},{"id":"p151","k":"전수진","e":"","o":"현송","t":"지배인","tb":"20","st":6},{"id":"p152","k":"박성은","e":"Seongeun Park","o":"자인기획 TF","t":"프로","tb":"M","st":2},{"id":"p153","k":"김요셉","e":"Yoseb Kim","o":"경영전략실","t":"프로","tb":"C","st":3},{"id":"p154","k":"이규정","e":"Kyujung Lee","o":"행복인재팀","t":"프로","tb":"19","st":3},{"id":"p155","k":"마영준","e":"Youngjun Ma","o":"행복인재팀","t":"프로","tb":"19","st":1},{"id":"p156","k":"김미진","e":"Mijin Kim","o":"행복인재팀","t":"프로"},{"id":"p157","k":"장승혁","e":"Seunghyeok Jang","o":"행복인재팀","t":"프로","tb":"19","st":4},{"id":"p158","k":"천유정","e":"Yoojeong Cheon","o":"행복인재팀","t":"프로","tb":"19","st":9},{"id":"p159","k":"이진오","e":"Jinoh Lee","o":"행복인재팀","t":"프로","tb":"19","st":2},{"id":"p160","k":"안재우","e":"Jaewoo Ahn","o":"행복지원팀","t":"프로","tb":"20","st":9},{"id":"p161","k":"송우현","e":"Woohyun Song","o":"ExD TF","t":"프로","tb":"17","st":3},{"id":"p162","k":"박지호","e":"Jiho Park","o":"ExD TF","t":"프로","tb":"17","st":4},{"id":"p163","k":"조성진","e":"Sungjin Jo","o":"RPM부문","t":"프로","tb":"19","st":8},{"id":"p164","k":"민의진","e":"Uijin Min","o":"RPM부문","t":"프로"},{"id":"p167","k":"라소담","e":"Sodam Ra","o":"자인기획실","t":"프로","tb":"7","st":9},{"id":"p168","k":"김지우","e":"Jiwoo Kim","o":"자인기획실","t":"프로","tb":"17","st":6},{"id":"xmxse5tml0","k":"김성현","e":"","o":"","t":"팀장","tb":"8","st":10},{"id":"xmxsl4f2k0","k":"펑하이쥔","e":"Peng Haijun","o":"중국법인","t":"","tb":"3","st":5},{"id":"xmxsl4f2l1","k":"공신","e":"Gong Xing","o":"중국법인","t":"","tb":"3","st":7},{"id":"xmxsl4f2l2","k":"캉신타이","e":"Kang Xintai","o":"중국법인","t":"","tb":"3","st":6},{"id":"xmxyeckqq0","k":"이승진","e":"Seungjin Lee","o":"MX TF","t":"프로","tb":"9","st":8},{"id":"xmxyeckqq1","k":"박상렬","e":"Sangryul Park","o":"기술기획팀","t":"프로","tb":"10","st":6},{"id":"xmxyfsi490","k":"조현준","e":"Hyunjoon Jo","o":"공공사업 TF","t":"프로","tb":"5","st":4},{"id":"xmxyo6flm0","k":"이규홍","e":"Kyuhong Lee","o":"자인기획 TF","t":"프로","tb":"19","st":6},{"id":"xmxyo6flm1","k":"심수연","e":"Sooyeon SIM","o":"자인기획 TF","t":"프로","tb":"19","st":5}]}</script><script id="app">
 {
 const CFG = JSON.parse(document.getElementById('cfg').textContent);
 const GUEST = CFG.mode === 'guest';
@@ -286,7 +330,9 @@ const EV = CFG.event || {};
 const root = document.getElementById('root');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').toLowerCase().replace(/[\s.\-·]/g, '');
-const pad = n => String(n).padStart(2, '0');
+let LABELS = {};
+const LB = id => LABELS[id] || id;
+const pad = n => String(LB(n)).padStart(2, '0');
 const CLOSE = '<' + '/script>';
 
 /* ---------- venue geometry (portrait: stage on top, red carpet down the middle) ---------- */
@@ -303,12 +349,15 @@ TABLES.push({id: '22', x: 520, y: 810, side: 'R', n: 9, row: 6});
 TABLES.push({id: 'C', x: 120, y: 916, side: 'L', n: 6, cons: true, zone: true});
 TABLES.push({id: 'M', x: 30, y: 62, side: 'L', n: 2, mc: true, zone: true});
 const TBL = Object.fromEntries(TABLES.map(t => [t.id, t]));
-const ORDER = TABLES.map(t => t.id);
-const ang = s => (90 + 40*(s-1)) * Math.PI / 180;
+const ORDER_ALL = TABLES.map(t => t.id);
+const ORDER = [];
+function syncOrder() { ORDER.length = 0; ORDER.push(...ORDER_ALL.filter(id => !TBL[id].off)); }
+syncOrder();
+const ang = (s, n = 9) => (90 + 360 / n * (s-1)) * Math.PI / 180;
 function seatXY(t, s, R) {
   if (t.cons) return [t.x - 67 + (s-1)*26.8, t.y + 26];
   if (t.mc) return [t.x - 11 + (s-1)*22, t.y + 34];
-  return [t.x + R*Math.cos(ang(s)), t.y + R*Math.sin(ang(s))];
+  return [t.x + R*Math.cos(ang(s, t.n)), t.y + R*Math.sin(ang(s, t.n))];
 }
 let LANG = 'ko';
 const I18N = {
@@ -330,9 +379,9 @@ const I18N = {
 const ORG_EN = {'인도법인': 'India', '중국법인': 'China', '일본법인': 'Japan', '러시아법인': 'Russia', '호주법인': 'Australia', '필리핀법인': 'Philippines', '미주법인': 'Americas', '태국지사(아시아사업팀)': 'Thailand Branch', '아시아사업팀': 'Asia Business Team', '유럽사업팀': 'Europe Business Team', '마이다스그룹': 'MIDAS Group'};
 const TITLE_EN = {'법인장': 'Country Manager', '법인 리더·핵심인재': 'Country Leader · Key Talent', '핵심인재': 'Key Talent', '본사 파견': 'HQ Assignment', '지사장/HPI': 'Branch Manager', '프로': 'Pro', '팀장': 'Team Leader', '대표': 'CEO', '회장': 'Chairman', '부문장': 'Division Head', '법인 리더': 'Country Leader'};
 const T = (k, v) => String(I18N[LANG][k] ?? I18N.ko[k] ?? k).replace(/\{n\}/g, v ?? '');
-const tName = id => id === 'C' ? T('consSeat') : id === 'M' ? T('mcSeat') : T('tbl', id);
+const tName = id => id === 'C' ? T('consSeat') : id === 'M' ? T('mcSeat') : T('tbl', LB(id));
 const sideName = t => t.cons ? T('C') : t.mc ? T('M') : T(t.side);
-const SEATS = () => TABLES.reduce((n, t) => n + t.n, 0);
+const SEATS = () => TABLES.reduce((n, t) => n + (t.off ? 0 : t.n), 0);
 /* entrance presets: start point and the walk to the red carpet aisle */
 const ENTR = {
   bottom: {lbl: '레드카펫 끝 (하단 중앙)', p: [300, 964], via: []},
@@ -348,6 +397,7 @@ function venueSVG(o) {
   s += '<rect class="v-stage" x="60" y="24" width="480" height="84" rx="6"/><text class="v-stage-t" x="300" y="72" text-anchor="middle" dominant-baseline="central">STAGE</text>';
   s += '<rect class="v-carpet" x="272" y="136" width="56" height="824"/><rect class="v-carpet-end" x="272" y="136" width="56" height="7"/><rect class="v-carpet-end" x="272" y="953" width="56" height="7"/>';
   for (const t of TABLES) {
+    if (t.off) continue;
     if (t.mc && !o.admin) continue;  // MC podium is shown only in the admin view
     const hi = o.hi === t.id, cls = [];
     if (hi) cls.push('v-hi');
@@ -370,7 +420,7 @@ function venueSVG(o) {
       s += `<rect class="v-cons" x="${t.x-80}" y="${t.y-10}" width="160" height="20" rx="3"/><text class="v-lbl" x="${t.x}" y="${t.y-24}">${esc(T('cons'))}</text>`;
       if (o.admin) s += `<text class="v-num" x="${t.x}" y="${t.y+50}" style="font-size:13px">${cnt}/${t.n}</text>`;
     } else {
-      s += `<circle class="v-tab" cx="${t.x}" cy="${t.y}" r="23"/><text class="v-num" x="${t.x}" y="${t.y}">${t.id}</text>`;
+      s += `<circle class="v-tab" cx="${t.x}" cy="${t.y}" r="23"/><text class="v-num" x="${t.x}" y="${t.y}">${LB(t.id)}</text>`;
     }
     s += '</g>';
   }
@@ -433,8 +483,9 @@ function zoomSVG(tid, seat, names) {
   } else {
     const cx = 200, cy = 222;
     s += `<circle class="z-tab" cx="${cx}" cy="${cy}" r="64"/><text class="z-t" x="${cx}" y="${cy - 6}">${pad(tid)}</text><text class="z-st" x="${cx}" y="${cy + 24}" style="letter-spacing:.1em">TABLE</text>`;
-    for (let i = 1; i <= 9; i++) {
-      const c = Math.cos(ang(i)), sn = Math.sin(ang(i));
+    const nn = TBL[tid].n;
+    for (let i = 1; i <= nn; i++) {
+      const c = Math.cos(ang(i, nn)), sn = Math.sin(ang(i, nn));
       const x = cx + 100*c, y = cy + 100*sn;
       if (i === seat) s += `<circle class="z-mine" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="23"/>`;
       s += `<g class="${i === seat ? 'z-me' : ''}"><circle class="z-chair" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === seat ? 21 : 17}"/>${i === seat ? `<text class="z-n" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(T('me'))}</text>` : ''}</g>`;
@@ -446,7 +497,14 @@ function zoomSVG(tid, seat, names) {
 }
 
 /* ---------- people & assignments ---------- */
-const S = {people: CFG.people || [], assign: {}, extra: [], removed: [], mates: CFG.showMates !== false};
+const S = {people: CFG.people || [], assign: {}, extra: [], removed: [], mates: CFG.showMates !== false, sizes: {}, off: [], labels: {}};
+function cleanSizes(z) { const o = {}; if (z && typeof z === 'object') for (const [k, v] of Object.entries(z)) { const n = Math.round(+v); if (TBL[k] && !TBL[k].zone && n >= 4 && n <= 14 && n !== 9) o[k] = n; } return o; }
+function applyLabels(z) { LABELS = {}; if (z && typeof z === 'object') for (const [k, v] of Object.entries(z)) { const l = String(v).trim().slice(0, 4); if (TBL[k] && !TBL[k].zone && l && l !== k) LABELS[k] = l; } S.labels = LABELS; }
+function applyOff(z) { S.off = Array.isArray(z) ? [...new Set(z.filter(id => TBL[id] && !TBL[id].zone))] : []; for (const t of TABLES) t.off = S.off.includes(t.id); syncOrder(); }
+function applySizes(z) { S.sizes = cleanSizes(z); for (const t of TABLES) if (!t.zone) t.n = S.sizes[t.id] || 9; }
+applySizes(CFG.sizes);
+applyOff(CFG.off);
+applyLabels(CFG.labels);
 const orgOf = p => p.o || p.d || '';
 const subOf = p => [orgOf(p), p.t].filter(Boolean).join(' · ');
 if (GUEST) S.people.forEach(p => { if (p.tb) S.assign[p.id] = {t: p.tb, s: p.st}; });
@@ -619,7 +677,7 @@ function guest(preview) {
 }
 
 /* ================= ADMIN VIEW ================= */
-const U = {focus: null, fq: '', ff: 'un', sel: null, table: '1', q: '', f: 'all', type: '', undo: [], store: 'loading', saved: null, dragPid: null};
+const U = {view: '', ovq: '', focus: null, fq: '', ff: 'un', sel: null, table: '1', q: '', f: 'all', type: '', undo: [], store: 'loading', saved: null, dragPid: null};
 const TYPES_ORDER = ['경영위원','외부 VIP','해외법인 직책자','해외법인 핵심인재','인도법인 구성원','직책자','HPI','우수 TPI','경영위원 추천','직전 반기 수상자','리더 추천','수상 후보자','미화 책임자','현송 책임자','특별상','스탭'];
 
 function snapshot() { U.undo.push(JSON.stringify({a: S.assign, r: S.removed, x: S.extra})); if (U.undo.length > 60) U.undo.shift(); }
@@ -652,6 +710,7 @@ function adminShell() {
       <button class="btn" id="bAuto">미배정 자동 채우기</button>
       <button class="btn" id="bAdd">명단 추가</button>
       <button class="btn" id="bMore">백업·초기화</button>
+      <button class="btn" id="bView">전체 배치 보기</button>
       <button class="btn gold" id="bPrev">게스트 화면 보기</button>
       <button class="btn red" id="bExp">게스트용 HTML·QR</button>
     </div>
@@ -667,11 +726,15 @@ function adminShell() {
       <div class="selbar" id="sb" hidden></div>
     </aside>
     <section class="a-col a-mapcol">
-      <p class="a-maptip">테이블을 누르면 크게 열려 바로 배치할 수 있습니다. 명단에서 테이블로 끌어다 놓아도 됩니다.</p>
+      <p class="a-maptip">테이블을 누르면 크게 열려 바로 배치할 수 있습니다. 명단에서 테이블로 끌어다 놓아도 되고, 테이블을 다른 테이블 위로 끌어 놓으면 두 테이블 자리가 통째로 바뀝니다.</p>
       <div class="a-map" id="map"></div>
     </section>
     <section class="a-col a-det" id="det"></section>
   </div>
+  <section class="ov" id="ov" hidden>
+    <div class="ov-h"><div><h2>전체 배치 현황</h2><p id="ovs"></p><p class="ov-tip">테이블 카드를 다른 카드 위로 끌어 놓으면 두 테이블 자리가 통째로 바뀝니다.</p></div><input id="ovq" type="search" placeholder="이름·소속 찾기" autocomplete="off"><button class="btn" id="ovImg" type="button">목록형 이미지</button><button class="btn gold" id="ovVen" type="button">배치도형 이미지</button></div>
+    <div class="scroll"><div class="ov-g" id="ovg"></div></div>
+  </section>
   <div class="fx" id="fx" hidden role="dialog" aria-modal="true" aria-label="테이블 크게 보기">
     <div class="fx-main"><div class="fx-head" id="fxh"></div><div class="fx-stage" id="fxr"></div>
       <p class="fx-tip">오른쪽 명단에서 이름을 누른 뒤 좌석을 누르거나, 좌석으로 끌어다 놓으세요. 이름을 두 번 누르면 빈자리에 바로 앉습니다. ← → 키로 테이블 이동, Esc로 닫기.</p></div>
@@ -710,7 +773,7 @@ function renderAdmin() {
     const a = S.assign[p.id];
     return `<li class="pi${U.sel === p.id ? ' sel' : ''}" draggable="true" data-pid="${esc(p.id)}" title="${esc(p.y || '')}">
       <div class="info"><div class="nm">${esc(p.k || p.e)}</div><div class="sub">${esc(subOf(p))}${p.y ? ' · ' + esc(p.y) : ''}</div></div>
-      <span class="tag${a ? ' on' : ''}">${a ? (a.t === 'C' ? 'C' : a.t === 'M' ? 'MC' : 'T' + a.t) + '-' + a.s : '미배정'}</span></li>`;
+      <span class="tag${a ? ' on' : ''}">${a ? (a.t === 'C' ? 'C' : a.t === 'M' ? 'MC' : 'T' + LB(a.t)) + '-' + a.s : '미배정'}</span></li>`;
   }).join('') || '<li style="padding:20px;color:var(--mute);font-size:14px">조건에 맞는 사람이 없습니다.</li>';
   const sb = document.getElementById('sb'), sp = U.sel && byId(U.sel);
   sb.hidden = !sp;
@@ -727,8 +790,242 @@ function renderAdmin() {
     ${ring}
     <div class="roster"><h4>${roster.length ? '좌석 명단' : '아직 배정된 사람이 없습니다'}</h4><ol>${roster.map(([s, p]) => `<li><span>${s}</span><div>${esc(p.k || p.e)} <span>${esc(subOf(p))}</span></div></li>`).join('')}</ol></div>`;
   if (U.focus) renderFocus(occ);
+  const ovOn = U.view === 'ov';
+  document.querySelector('.a-main').hidden = ovOn;
+  document.getElementById('ov').hidden = !ovOn;
+  document.getElementById('bView').textContent = ovOn ? '배치도로 돌아가기' : '전체 배치 보기';
+  if (ovOn) renderOverview(occ);
 }
 
+/* ---------- overview: every table at once, laid out like the hall ---------- */
+function renderOverview(occ) {
+  const q = norm(U.ovq);
+  const card = t => {
+    if (!t) return '<div class="ov-c ov-x"></div>';
+    const o = occ[t.id] || {}, seats = Object.keys(o).map(Number).sort((a, b) => a - b);
+    const rows = seats.map(s => { const p = byId(o[s]); if (!p) return ''; const hit = q && norm([p.k, p.e, p.d, p.o, p.t].join(' ')).includes(q);
+      return `<li class="${hit ? 'hit' : ''}"><i>${s}</i><b>${esc(p.k || p.e)}</b><span>${esc(subOf(p))}</span></li>`; }).join('');
+    const label = t.cons ? '콘솔' : t.mc ? '사회자 단상' : pad(t.id);
+    return `<div class="ov-c${seats.length ? '' : ' ov-e'}" data-t="${t.id}"><div class="ov-ch"><b class="${t.zone ? 'zn' : ''}">${label}</b><span>${seats.length} / ${t.n}</span></div>${seats.length ? `<ol>${rows}</ol>` : '<p class="ov-none">빈 테이블</p>'}</div>`;
+  };
+  const byPos = {};
+  for (const t of TABLES) if (!t.zone && !t.off) byPos[t.row + (t.side === 'L' ? (t.x < 150 ? 'a' : 'b') : (t.x > 450 ? 'd' : 'c'))] = t;
+  let h = '<div class="ov-stage">STAGE</div>';
+  for (let r = 1; r <= 6; r++) {
+    h += `<div class="ov-r"><span class="ov-rn">${r}줄</span>${card(byPos[r + 'a'])}${card(byPos[r + 'b'])}<div class="ov-carpet"></div>${card(byPos[r + 'c'])}${card(byPos[r + 'd'])}</div>`;
+  }
+  h += `<div class="ov-r ov-zones"><span class="ov-rn"></span>${card(TBL.C)}${card(TBL.M)}</div>`;
+  if (S.off.length) h += `<p class="ov-off">없앤 테이블: ${S.off.map(id => `<span>${String(id).padStart(2, '0')}번 자리${U.ro ? '' : ` <button class="btn" data-unoff="${id}" type="button">되살리기</button>`}</span>`).join('')}</p>`;
+  document.getElementById('ovg').innerHTML = h;
+  const list = all(), as = list.filter(p => S.assign[p.id]).length;
+  const used = TABLES.filter(t => !t.zone && Object.keys(occ[t.id] || {}).length).length;
+  document.getElementById('ovs').textContent = `참석자 ${list.length}명 · 배정 ${as}명 · 사용 테이블 ${used}개 / ${TABLES.filter(t => !t.zone && !t.off).length}개` + (q ? ` · '${U.ovq}' 검색 결과 노란색 표시` : '');
+}
+
+/* ---------- overview → PNG (drawn on a canvas, light print-friendly palette) ---------- */
+async function overviewPNG() {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const occ = occMap(), F = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif', SER = '"Cormorant Garamond", Georgia, serif';
+  const RED = '#CC0101', GOLD = '#DBAC5C', GOLD2 = '#A7802F', INK = '#141414', MUTE = '#7a7368', BG = '#FBF8F2', CARD = '#FFFFFF', LINE = '#E4DCCB';
+  const PADX = 60, RN = 56, CW = 520, GAP = 20, CAR = 44, LH = 34, HEAD = 58;
+  const W = PADX * 2 + RN + CW * 4 + GAP * 4 + CAR;
+  const byPos = {};
+  for (const t of TABLES) if (!t.zone && !t.off) byPos[t.row + (t.side === 'L' ? (t.x < 150 ? 'a' : 'b') : (t.x > 450 ? 'd' : 'c'))] = t;
+  const cardH = t => HEAD + Math.max(1, t.n) * LH + 18;
+  const rowH = r => Math.max(...['a', 'b', 'c', 'd'].map(k => byPos[r + k] ? cardH(byPos[r + k]) : 0));
+  const TOP = 190, STG = 64;
+  let H = TOP + STG + 34;
+  for (let r = 1; r <= 6; r++) H += rowH(r) + GAP;
+  const zH = Math.max(cardH(TBL.C), cardH(TBL.M));
+  H += zH + 90;
+  const sc = 2, cv = document.createElement('canvas'); cv.width = W * sc; cv.height = H * sc;
+  const g = cv.getContext('2d'); g.scale(sc, sc);
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  g.fillStyle = RED; g.fillRect(0, 0, W, 10);
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const fit = (txt, max) => { if (g.measureText(txt).width <= max) return txt; while (txt.length && g.measureText(txt + '…').width > max) txt = txt.slice(0, -1); return txt + '…'; };
+  // title
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = GOLD2; g.font = `600 22px ${F}`; g.fillText((EV.title || 'MIDAS HONORS DAY').toUpperCase(), PADX, 82);
+  g.fillStyle = INK; g.font = `800 46px ${F}`; g.fillText('전체 좌석 배치', PADX, 138);
+  const list = all(), as = list.filter(p => S.assign[p.id]).length;
+  const used = TABLES.filter(t => !t.zone && Object.keys(occ[t.id] || {}).length).length;
+  const d = new Date(), stamp = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} 기준`;
+  g.textAlign = 'right'; g.fillStyle = MUTE; g.font = `500 22px ${F}`;
+  g.fillText(`참석 ${list.length}명 · 배정 ${as}명 · 사용 테이블 ${used}/${TABLES.filter(t => !t.zone && !t.off).length}`, W - PADX, 106);
+  g.fillText(stamp, W - PADX, 138);
+  g.textAlign = 'left';
+  g.fillStyle = GOLD; g.fillRect(PADX, 160, W - PADX * 2, 2);
+  // stage
+  const gx = PADX + RN, gw = W - PADX - gx, sw = gw * 0.62, sx = gx + (gw - sw) / 2;
+  rr(sx, TOP, sw, STG, 10); g.fillStyle = INK; g.fill();
+  g.fillStyle = '#efe6d2'; g.font = `600 26px ${F}`; g.textAlign = 'center'; g.fillText('S T A G E', sx + sw / 2, TOP + 42); g.textAlign = 'left';
+  const colX = k => ({a: gx, b: gx + CW + GAP, c: gx + (CW + GAP) * 2 + CAR, d: gx + (CW + GAP) * 3 + CAR})[k];
+  const drawCard = (t, x, y, h) => {
+    const o = occ[t.id] || {}, seats = Object.keys(o).map(Number).sort((a, b) => a - b);
+    rr(x, y, CW, h, 14); g.fillStyle = seats.length ? CARD : 'rgba(255,255,255,.4)'; g.fill();
+    g.lineWidth = 1.5; g.strokeStyle = LINE; if (!seats.length) g.setLineDash([7, 6]); g.stroke(); g.setLineDash([]);
+    const label = t.cons ? '콘솔' : t.mc ? '사회자 단상' : pad(t.id);
+    if (t.zone) { g.fillStyle = GOLD2; g.font = `700 26px ${F}`; g.fillText(label, x + 20, y + 40); }
+    else { g.fillStyle = RED; g.font = `600 42px ${SER}`; g.fillText(label, x + 18, y + 44); }
+    g.textAlign = 'right'; g.fillStyle = MUTE; g.font = `500 19px ${F}`; g.fillText(`${seats.length} / ${t.n}`, x + CW - 18, y + 38); g.textAlign = 'left';
+    g.fillStyle = LINE; g.fillRect(x + 16, y + HEAD - 4, CW - 32, 1.5);
+    if (!seats.length) { g.fillStyle = MUTE; g.font = `500 20px ${F}`; g.fillText('빈 테이블', x + 20, y + HEAD + 28); return; }
+    seats.forEach((s, i) => {
+      const p = byId(o[s]); if (!p) return;
+      const yy = y + HEAD + 26 + i * LH;
+      g.fillStyle = MUTE; g.font = `500 16px ${F}`; g.textAlign = 'right'; g.fillText(String(s), x + 38, yy); g.textAlign = 'left';
+      g.fillStyle = INK; g.font = `700 21px ${F}`; const nm = fit(p.k || p.e || '', 170); g.fillText(nm, x + 52, yy);
+      const nw = g.measureText(nm).width;
+      g.fillStyle = MUTE; g.font = `500 17px ${F}`; g.fillText(fit(subOf(p) || '', CW - 52 - nw - 34), x + 52 + nw + 14, yy);
+    });
+  };
+  let y = TOP + STG + 34;
+  const carTop = y - 10;
+  for (let r = 1; r <= 6; r++) {
+    const h = rowH(r);
+    g.fillStyle = MUTE; g.font = `600 20px ${F}`; g.textAlign = 'right'; g.fillText(`${r}줄`, gx - 14, y + 38); g.textAlign = 'left';
+    for (const k of ['a', 'b', 'c', 'd']) { const t = byPos[r + k]; if (t) drawCard(t, colX(k), y, h); }
+    y += h + GAP;
+  }
+  const CRW = 30, cx = gx + CW * 2 + GAP + (GAP + CAR - CRW) / 2;
+  g.fillStyle = RED; g.fillRect(cx, carTop, CRW, y - GAP - carTop + 10);
+  g.save(); g.translate(cx + CRW / 2, carTop + (y - carTop) / 2); g.rotate(-Math.PI / 2); g.fillStyle = 'rgba(255,255,255,.9)'; g.font = `600 14px ${F}`; g.textAlign = 'center'; g.fillText('R E D   C A R P E T', 0, 5); g.restore();
+  drawCard(TBL.C, colX('a'), y + 10, zH); drawCard(TBL.M, colX('b'), y + 10, zH);
+  g.fillStyle = MUTE; g.font = `500 18px ${F}`; g.textAlign = 'right'; g.fillText('좌석 번호는 테이블 안 위치 기준입니다', W - PADX, H - 36);
+  return await new Promise(res => cv.toBlob(res, 'image/png'));
+}
+
+/* ---------- one table → PNG (light palette, matches the overview image) ---------- */
+async function tablePNG(tid) {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const t = TBL[tid], o = occMap()[tid] || {}, F = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif', SER = '"Cormorant Garamond", Georgia, serif';
+  const RED = '#CC0101', GOLD = '#DBAC5C', GOLD2 = '#A7802F', INK = '#141414', MUTE = '#7a7368', BG = '#FBF8F2', CARD = '#FFFFFF', LINE = '#E4DCCB';
+  const W = 1400, H = t.zone ? 900 : 1560, sc = 2, cv = document.createElement('canvas'); cv.width = W * sc; cv.height = H * sc;
+  const g = cv.getContext('2d'); g.scale(sc, sc);
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const fit = (txt, max) => { txt = txt || ''; if (g.measureText(txt).width <= max) return txt; while (txt.length && g.measureText(txt + '…').width > max) txt = txt.slice(0, -1); return txt + '…'; };
+  g.fillStyle = BG; g.fillRect(0, 0, W, H); g.fillStyle = RED; g.fillRect(0, 0, W, 10);
+  const cnt = Object.keys(o).length, label = t.cons ? '콘솔' : t.mc ? '사회자 단상' : pad(t.id) + '번 테이블';
+  g.textAlign = 'left'; g.fillStyle = GOLD2; g.font = `600 22px ${F}`; g.fillText((EV.title || 'MIDAS HONORS DAY').toUpperCase(), 60, 78);
+  g.fillStyle = INK; g.font = `800 46px ${F}`; g.fillText(label, 60, 134);
+  g.textAlign = 'right'; g.fillStyle = MUTE; g.font = `500 22px ${F}`;
+  g.fillText(`${t.zone ? '' : sideName(t) + ' · '}배정 ${cnt} / ${t.n}석`, W - 60, 104);
+  const d = new Date(); g.fillText(`${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} 기준`, W - 60, 134);
+  g.fillStyle = GOLD; g.fillRect(60, 158, W - 120, 2);
+  const BW = 250, BH = 112;
+  const box = (x, y, s) => {
+    const p = byId(o[s]);
+    rr(x - BW / 2, y - BH / 2, BW, BH, 14); g.fillStyle = p ? CARD : 'rgba(255,255,255,.45)'; g.fill();
+    g.lineWidth = p ? 1.8 : 1.4; g.strokeStyle = p ? GOLD : LINE; if (!p) g.setLineDash([7, 6]); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.arc(x, y - BH / 2, 17, 0, Math.PI * 2); g.fillStyle = p ? RED : '#cfc6b4'; g.fill();
+    g.fillStyle = '#fff'; g.font = `700 17px ${F}`; g.textAlign = 'center'; g.fillText(String(s), x, y - BH / 2 + 6);
+    if (!p) { g.fillStyle = MUTE; g.font = `500 20px ${F}`; g.fillText('빈 좌석', x, y + 12); return; }
+    g.fillStyle = INK; g.font = `800 28px ${F}`; g.fillText(fit(p.k || p.e, BW - 24), x, y + 8);
+    g.fillStyle = MUTE; g.font = `500 17px ${F}`; g.fillText(fit([orgOf(p), p.t].filter(Boolean).join(' · '), BW - 24), x, y + 38);
+  };
+  if (t.zone) {
+    const n = t.n, gap = 24, tw = n * BW + (n - 1) * gap, x0 = (W - tw) / 2 + BW / 2, y = 520;
+    rr((W - tw) / 2 - 20, 330, tw + 40, 46, 10); g.fillStyle = INK; g.fill();
+    g.fillStyle = '#efe6d2'; g.font = `600 22px ${F}`; g.textAlign = 'center'; g.fillText(t.cons ? 'CONSOLE' : 'MC', W / 2, 361);
+    for (let i = 1; i <= n; i++) box(x0 + (i - 1) * (BW + gap), y, i);
+  } else {
+    const cx = W / 2, cy = 860, R = 470;
+    rr(cx - 260, 196, 520, 54, 10); g.fillStyle = INK; g.fill();
+    g.fillStyle = '#efe6d2'; g.font = `600 24px ${F}`; g.textAlign = 'center'; g.fillText('▲  S T A G E', cx, 231);
+    const carpetRight = t.side === 'L', kx = carpetRight ? W - 46 : 18;
+    g.fillStyle = RED; g.fillRect(kx, 300, 28, H - 380);
+    g.save(); g.translate(kx + 14, 300 + (H - 380) / 2); g.rotate(carpetRight ? Math.PI / 2 : -Math.PI / 2); g.fillStyle = '#fff'; g.font = `600 15px ${F}`; g.fillText('R E D   C A R P E T', 0, 5); g.restore();
+    g.beginPath(); g.arc(cx, cy, 190, 0, Math.PI * 2); g.fillStyle = INK; g.fill(); g.lineWidth = 6; g.strokeStyle = GOLD; g.stroke();
+    g.fillStyle = GOLD; g.font = `600 120px ${SER}`; g.textAlign = 'center'; g.fillText(pad(t.id), cx, cy + 30);
+    g.fillStyle = '#cfc6b4'; g.font = `500 22px ${F}`; g.fillText(`${cnt} / ${t.n}`, cx, cy + 80);
+    for (let i = 1; i <= t.n; i++) box(cx + R * Math.cos(ang(i, t.n)), cy + R * Math.sin(ang(i, t.n)), i);
+  }
+  g.textAlign = 'right'; g.fillStyle = MUTE; g.font = `500 18px ${F}`; g.fillText('좌석 번호는 네임텐트 배치 기준입니다', W - 60, H - 30);
+  return await new Promise(res => cv.toBlob(res, 'image/png'));
+}
+async function saveTableImgs(ids) {
+  const d = new Date(), tag = `${d.getMonth() + 1}${String(d.getDate()).padStart(2, '0')}`;
+  for (const id of ids) {
+    const blob = await tablePNG(id); if (!blob) continue;
+    const nm = id === 'C' ? 'console' : id === 'M' ? 'mc' : 'table' + pad(id);
+    await saveFile(`honorsday_${nm}_${tag}.png`, blob, 'image/png');
+  }
+}
+/* ---------- floor-plan style image: real stage / carpet / round tables, names around each table ---------- */
+async function venuePNG() {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const occ = occMap(), F = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif', SER = '"Cormorant Garamond", Georgia, serif';
+  const RED = '#CC0101', GOLD = '#DBAC5C', GOLD2 = '#A7802F', INK = '#141414', MUTE = '#7a7368', BG = '#FBF8F2', LINE = '#E4DCCB', EMPTY = '#E8E1D3';
+  const K = 6, TOP = 250, W = 600 * K, H = TOP + 985 * K + 70;
+  const X = u => u * K, Y = u => TOP + u * K;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const fit = (txt, max) => { txt = txt || ''; if (g.measureText(txt).width <= max) return txt; while (txt.length && g.measureText(txt + '…').width > max) txt = txt.slice(0, -1); return txt + '…'; };
+  g.fillStyle = BG; g.fillRect(0, 0, W, H); g.fillStyle = RED; g.fillRect(0, 0, W, 14);
+  // header
+  const list = all(), as = list.filter(p => S.assign[p.id]).length, act = TABLES.filter(t => !t.zone && !t.off).length;
+  const d = new Date(), stamp = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} 기준`;
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.fillStyle = GOLD2; g.font = `600 34px ${F}`; g.fillText((EV.title || 'MIDAS HONORS DAY').toUpperCase(), 80, 100);
+  g.fillStyle = INK; g.font = `800 72px ${F}`; g.fillText('좌석 배치도', 80, 186);
+  g.textAlign = 'right'; g.fillStyle = MUTE; g.font = `500 32px ${F}`;
+  g.fillText(`참석 ${list.length}명 · 배정 ${as}명 · 테이블 ${act}개`, W - 80, 140); g.fillText(stamp, W - 80, 186);
+  g.fillStyle = GOLD; g.fillRect(80, 218, W - 160, 3);
+  // stage + carpet
+  rr(X(60), Y(24), X(480), X(84), 18); g.fillStyle = INK; g.fill();
+  g.fillStyle = '#efe6d2'; g.font = `600 64px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('S T A G E', X(300), Y(66));
+  g.fillStyle = RED; g.fillRect(X(272), Y(136), X(56), X(824)); g.fillStyle = INK; g.fillRect(X(272), Y(136), X(56), 30); g.fillRect(X(272), Y(960) - 30, X(56), 30);
+  g.save(); g.translate(X(300), Y(548)); g.rotate(-Math.PI / 2); g.fillStyle = 'rgba(255,255,255,.92)'; g.font = `600 40px ${F}`; g.fillText('R E D   C A R P E T', 0, 2); g.restore();
+  // a name label anchored at (x,y), pushed outward along angle a
+  const label = (x, y, a, p) => {
+    const c = Math.cos(a), sn = Math.sin(a);
+    g.textAlign = c > 0.15 ? 'left' : c < -0.15 ? 'right' : 'center';
+    const nm = p.k || p.e || '', sub = [orgOf(p), p.t].filter(Boolean).join(' · ');
+    const top = sn > 0.35 ? y : sn < -0.35 ? y - 64 : y - 32;
+    g.textBaseline = 'top';
+    g.fillStyle = INK; g.font = `800 34px ${F}`; g.fillText(fit(nm, 190), x, top);
+    g.fillStyle = MUTE; g.font = `500 21px ${F}`; g.fillText(fit(sub, 210), x, top + 40);
+  };
+  for (const t of TABLES) {
+    if (t.off || t.zone) continue;
+    const o = occ[t.id] || {}, cx = X(t.x), cy = Y(t.y), RC = 150, RL = 192;
+    g.beginPath(); g.arc(cx, cy, 98, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 4; g.strokeStyle = GOLD; g.stroke();
+    g.fillStyle = INK; g.font = `600 84px ${SER}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(LB(t.id), cx, cy + 4);
+    for (let i = 1; i <= t.n; i++) {
+      const a = ang(i, t.n), x = cx + RC * Math.cos(a), y = cy + RC * Math.sin(a), p = byId(o[i]);
+      g.beginPath(); g.arc(x, y, 24, 0, Math.PI * 2); g.fillStyle = p ? GOLD : EMPTY; g.fill();
+      g.fillStyle = p ? '#fff' : '#b5ab98'; g.font = `700 20px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(i), x, y + 1);
+      if (p) label(cx + RL * Math.cos(a), cy + RL * Math.sin(a), a, p);
+    }
+  }
+  // MC podium and console
+  const zone = (t, ttl) => {
+    const o = occ[t.id] || {}, seats = Array.from({length: t.n}, (_, k) => k + 1);
+    if (t.mc) {
+      const x = X(t.x), y = Y(t.y);
+      rr(x - 70, y - 70, 140, 110, 12); g.fillStyle = '#f3e4c2'; g.fill(); g.lineWidth = 3; g.strokeStyle = GOLD; g.stroke();
+      g.fillStyle = GOLD2; g.font = `700 34px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MC', x, y - 16);
+      seats.forEach((s, k) => { const p = byId(o[s]); if (!p) return; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = INK; g.font = `800 30px ${F}`; g.fillText(p.k, x, y + 64 + k * 66); g.fillStyle = MUTE; g.font = `500 20px ${F}`; g.fillText(fit([orgOf(p), p.t].filter(Boolean).join(' · '), 220), x, y + 98 + k * 66); });
+      return;
+    }
+    const x0 = X(t.x - 100), w = X(200), y = Y(t.y);
+    rr(x0, y - 40, w, 80, 12); g.fillStyle = '#3a342b'; g.fill();
+    g.fillStyle = '#efe6d2'; g.font = `600 30px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ttl, x0 + w / 2, y);
+    const step = w / t.n;
+    seats.forEach((s, k) => {
+      const p = byId(o[s]), sx = x0 + step * (k + .5), sy = y - 74;
+      g.beginPath(); g.arc(sx, sy, 20, 0, Math.PI * 2); g.fillStyle = p ? GOLD : EMPTY; g.fill();
+      g.fillStyle = p ? '#fff' : '#b5ab98'; g.font = `700 18px ${F}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(s), sx, sy + 1);
+      if (!p) return;
+      g.textBaseline = 'bottom'; g.fillStyle = INK; g.font = `800 28px ${F}`; g.fillText(fit(p.k, step - 10), sx, sy - 52);
+      g.fillStyle = MUTE; g.font = `500 18px ${F}`; g.fillText(fit(orgOf(p), step - 10), sx, sy - 28);
+    });
+  };
+  zone(TBL.M); zone(TBL.C, 'CONSOLE');
+  g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillStyle = MUTE; g.font = `500 26px ${F}`; g.fillText('원 안 숫자는 좌석 번호(네임텐트 위치)입니다', W - 80, H - 30);
+  return await new Promise(res => cv.toBlob(res, 'image/png'));
+}
 function ringHTML(tid, occ, big) {
   const t = TBL[tid], o = occ[tid] || {};
   const seatHTML = (i, style) => {
@@ -741,8 +1038,8 @@ function ringHTML(tid, occ, big) {
   };
   if (t.mc) return `<div class="cons" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin-inline:auto"><div class="cons-bar" style="height:auto;padding:8px;text-align:center;font-weight:700;color:#111;opacity:1">사회자 단상 · MC</div>${[1,2].map(i => seatHTML(i, '')).join('')}</div>`;
   if (t.cons) return `<div class="cons"><div class="cons-bar"></div>${[1,2,3,4,5,6].map(i => seatHTML(i, '')).join('')}</div>`;
-  return `<div class="ring"><span class="ring-st">▲ STAGE</span><div class="ring-t"><div><b>${pad(t.id)}</b><small>${Object.keys(o).length} / 9</small></div></div>${
-    [1,2,3,4,5,6,7,8,9].map(i => { const x = 50 + 40*Math.cos(ang(i)), y = 50 + 40*Math.sin(ang(i)); return seatHTML(i, `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`); }).join('')}</div>`;
+  return `<div class="ring"><span class="ring-st">▲ STAGE</span><div class="ring-t"><div><b>${pad(t.id)}</b><small>${Object.keys(o).length} / ${t.n}</small></div></div>${
+    Array.from({length: t.n}, (_, k) => k + 1).map(i => { const x = 50 + 40*Math.cos(ang(i, t.n)), y = 50 + 40*Math.sin(ang(i, t.n)); return seatHTML(i, `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`); }).join('')}</div>`;
 }
 
 /* ---------- focus: one table, full screen ---------- */
@@ -763,6 +1060,7 @@ function renderFocus(occ) {
   const t = TBL[U.focus], o = occ[U.focus] || {}, cnt = Object.keys(o).length;
   document.getElementById('fxh').innerHTML = `<span class="num">${t.cons ? 'C' : t.mc ? 'MC' : pad(t.id)}</span>
     <div><h2>${esc(tName(t.id))}</h2><p>${esc(sideName(t))} · 배정 <b>${cnt}</b> / ${t.n} · 빈 좌석 ${t.n - cnt}</p></div>
+    ${t.zone || U.ro ? '' : `<label class="fx-n">좌석 수 <select id="fxn">${[6,7,8,9,10,11,12].map(n => `<option value="${n}"${n === t.n ? ' selected' : ''}>${n}석</option>`).join('')}</select></label>${cnt ? '' : '<button class="btn" id="fxoff" type="button">테이블 없애기</button>'}`}<button class="btn gold" id="fximg" type="button">이미지로 저장</button>
     <div class="fx-nav"><button data-fnav="-1" aria-label="이전 테이블">‹</button><button data-fnav="1" aria-label="다음 테이블">›</button><button class="fx-x" data-fclose aria-label="닫기">×</button></div>`;
   document.getElementById('fxr').innerHTML = ringHTML(U.focus, occ, true);
   document.getElementById('fxm').innerHTML = venueSVG({admin: true, occ, cur: U.focus});
@@ -781,7 +1079,7 @@ function renderFocus(occ) {
     const a = S.assign[p.id];
     return `<li class="pi${U.sel === p.id ? ' sel' : ''}" draggable="true" data-pid="${esc(p.id)}">
       <div class="info"><div class="nm">${esc(p.k || p.e)}</div><div class="sub">${esc(subOf(p))}${p.y ? ' · ' + esc(p.y) : ''}</div></div>
-      <span class="tag${a ? ' on' : ''}">${a ? (a.t === 'C' ? 'C' : a.t === 'M' ? 'MC' : 'T' + a.t) + '-' + a.s : '미배정'}</span></li>`;
+      <span class="tag${a ? ' on' : ''}">${a ? (a.t === 'C' ? 'C' : a.t === 'M' ? 'MC' : 'T' + LB(a.t)) + '-' + a.s : '미배정'}</span></li>`;
   }).join('') || `<li style="padding:20px;color:var(--mute);font-size:14px">${U.ff === 'un' && !q ? '모든 사람이 배정되었습니다.' : '조건에 맞는 사람이 없습니다.'}</li>`;
   const sb = document.getElementById('fxs'), sp = U.sel && byId(U.sel);
   sb.hidden = !sp;
@@ -854,6 +1152,47 @@ function bindGlobal() {
     if (e.target.closest && e.target.closest(KEEP)) return;
     U.sel = null; renderAdmin();
   });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#fxoff, [data-unoff], #fximg'); if (!b) return;
+    if (b.id === 'fximg') { if (U.focus) { b.disabled = true; saveTableImgs([U.focus]).finally(() => { b.disabled = false; }); } return; }
+    if (b.id === 'fxoff') { if (U.focus) setOff(U.focus, true); }
+    else setOff(b.dataset.unoff, false);
+  });
+  document.addEventListener('change', e => { if (e.target && e.target.id === 'fxn' && U.focus) setSize(U.focus, +e.target.value); });
+  /* drag a whole table onto another table → swap the two tables' people (seat numbers kept) */
+  let TD = null, TDsup = 0;
+  const tdTarget = (x, y) => { const el = document.elementFromPoint(x, y); const g = el && el.closest && el.closest('g[data-t], .ov-c[data-t]'); return g && TBL[g.dataset.t] && !TBL[g.dataset.t].zone ? g : null; };
+  const tdClean = () => { document.querySelectorAll('.tdz,.tsrc').forEach(x => x.classList.remove('tdz', 'tsrc')); document.querySelectorAll('.tghost').forEach(x => x.remove()); document.body.classList.remove('tdragging'); };
+  document.addEventListener('pointerdown', e => {
+    if (GUEST || U.ro || e.button > 0 || e.pointerType === 'touch') return;
+    const el = e.target.closest && e.target.closest('g[data-t], .ov-c[data-t]');
+    if (!el || !TBL[el.dataset.t] || TBL[el.dataset.t].zone || e.target.closest('[data-pid]')) return;
+    TD = {t: el.dataset.t, x: e.clientX, y: e.clientY, on: false, el, tgt: null};
+  });
+  document.addEventListener('pointermove', e => {
+    if (!TD) return;
+    if (!TD.on) {
+      if (Math.hypot(e.clientX - TD.x, e.clientY - TD.y) < 8) return;
+      TD.on = true; document.body.classList.add('tdragging'); try { getSelection().removeAllRanges(); } catch (x) {}
+      document.querySelectorAll(`g[data-t="${TD.t}"], .ov-c[data-t="${TD.t}"]`).forEach(x => x.classList.add('tsrc'));
+      const n = Object.values(S.assign).filter(v => v.t === TD.t).length, gh = document.createElement('div');
+      gh.className = 'tghost'; gh.textContent = `${tName(TD.t)} · ${n}명 이동`; document.body.appendChild(gh); TD.gh = gh;
+    }
+    e.preventDefault();
+    if (e.clientY < 110) scrollBy(0, -24); else if (e.clientY > innerHeight - 50) scrollBy(0, 24);
+    TD.gh.style.left = e.clientX + 'px'; TD.gh.style.top = e.clientY + 'px';
+    const g = tdTarget(e.clientX, e.clientY), t = g && g.dataset.t !== TD.t ? g.dataset.t : null;
+    if (t !== TD.tgt) { document.querySelectorAll('.tdz').forEach(x => x.classList.remove('tdz')); if (t) document.querySelectorAll(`g[data-t="${t}"], .ov-c[data-t="${t}"]`).forEach(x => x.classList.add('tdz')); TD.tgt = t; }
+  });
+  document.addEventListener('pointerup', () => {
+    if (!TD) return; const d = TD; TD = null;
+    if (!d.on) return;
+    TDsup = 1; setTimeout(() => { TDsup = 0; }, 80); tdClean();
+    if (d.tgt) swapTables(d.t, d.tgt);
+  });
+  document.addEventListener('pointercancel', () => { TD = null; tdClean(); });
+  document.addEventListener('click', e => { if (TDsup) { e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && TD && TD.on) { TD = null; tdClean(); } });
   document.addEventListener('dragstart', e => {
     if (U.ro) { e.preventDefault(); return; }
     const el = e.target.closest && e.target.closest('[data-pid]'); if (!el) return;
@@ -893,9 +1232,50 @@ function bindTools() {
   $('bUndo').addEventListener('click', undo);
   $('bAuto').addEventListener('click', autoFill);
   $('bPrev').addEventListener('click', () => guest(true));
+  $('bView').addEventListener('click', () => { U.view = U.view === 'ov' ? '' : 'ov'; renderAdmin(); scrollTo({top: 0}); });
+  $('ovq').addEventListener('input', e => { U.ovq = e.target.value; renderAdmin(); });
+  $('ovVen').addEventListener('click', async () => { const b = $('ovVen'); b.disabled = true; const old = b.textContent; b.textContent = '이미지 만드는 중…';
+    try { const blob = await venuePNG(); if (!blob) throw 0; const d = new Date(); await saveFile(`honorsday_floorplan_${d.getMonth() + 1}${String(d.getDate()).padStart(2, '0')}.png`, blob, 'image/png'); } catch (e) { toast('이미지를 만들지 못했습니다'); }
+    b.disabled = false; b.textContent = old; });
+  $('ovImg').addEventListener('click', async () => { const b = $('ovImg'); b.disabled = true; const old = b.textContent; b.textContent = '이미지 만드는 중…';
+    try { const blob = await overviewPNG(); if (!blob) throw 0; const d = new Date(); await saveFile(`honorsday_seating_${d.getMonth() + 1}${String(d.getDate()).padStart(2, '0')}.png`, blob, 'image/png'); } catch (e) { toast('이미지를 만들지 못했습니다'); }
+    b.disabled = false; b.textContent = old; });
+  $('ovg').addEventListener('click', e => { const c = e.target.closest('.ov-c[data-t]'); if (c) openFocus(c.dataset.t); });
   $('bExp').addEventListener('click', exportModal);
   $('bAdd').addEventListener('click', addModal);
   $('bMore').addEventListener('click', moreModal);
+}
+function swapTables(a, b) {
+  if (roStop() || a === b) return;
+  snapshot();
+  const na = {}, cA = [0], cB = [0];
+  for (const [pid, v] of Object.entries(S.assign)) {
+    if (v.t === a) { na[pid] = {t: b, s: v.s}; cA[0]++; }
+    else if (v.t === b) { na[pid] = {t: a, s: v.s}; cB[0]++; }
+    else na[pid] = v;
+  }
+  S.assign = na;
+  if (U.table === a) U.table = b; else if (U.table === b) U.table = a;
+  save(); renderAdmin();
+  toast(`${tName(a)} ↔ ${tName(b)} 자리를 바꿨습니다 (${cA[0]}명 ↔ ${cB[0]}명) · Ctrl+Z로 되돌리기`);
+}
+function setOff(tid, off) {
+  if (roStop()) return;
+  const t = TBL[tid]; if (!t || t.zone) return;
+  if (off && Object.values(S.assign).some(v => v.t === tid)) { toast(`${tName(tid)}에 배정된 사람이 있어 없앨 수 없습니다`); return; }
+  applyOff(off ? [...S.off, tid] : S.off.filter(x => x !== tid));
+  if (off && U.focus === tid) closeFocus();
+  if (off && U.table === tid) U.table = ORDER.find(x => !TBL[x].zone) || '1';
+  save(); renderAdmin(); toast(off ? `${tName(tid)}을 배치도에서 없앴습니다 · 전체 배치 보기 아래에서 되살릴 수 있습니다` : `${tName(tid)}을 되살렸습니다`);
+}
+function setSize(tid, n) {
+  if (roStop()) return;
+  const t = TBL[tid]; if (!t || t.zone) return;
+  const used = Object.values(S.assign).filter(v => v.t === tid).map(v => v.s);
+  const over = used.filter(x => x > n);
+  if (over.length) { toast(`${over.sort((a, b) => a - b).join('·')}번 좌석에 사람이 있어 ${n}석으로 줄일 수 없습니다`); return renderAdmin(); }
+  const z = Object.assign({}, S.sizes); if (n === 9) delete z[tid]; else z[tid] = n;
+  applySizes(z); save(); renderAdmin(); toast(`${tName(tid)} 좌석 수를 ${n}석으로 바꿨습니다`);
 }
 function undo() {
   if (roStop()) return;
@@ -949,7 +1329,7 @@ function guestData() {
   return all().map(p => { const a = S.assign[p.id]; const o = {id: p.id, k: p.k, e: p.e, o: orgOf(p), t: p.t}; if (a) { o.tb = a.t; o.st = a.s; } return o; });
 }
 function buildGuestHTML() {
-  const cfg = {mode: 'guest', event: EV, showMates: S.mates, people: guestData()};
+  const cfg = {mode: 'guest', event: EV, showMates: S.mates, sizes: S.sizes, off: S.off, labels: S.labels, people: guestData()};
   const json = JSON.stringify(cfg).replace(/</g, '\\u003c');
   const css = document.getElementById('css').textContent, js = document.getElementById('app').textContent;
   const title = (EV.title || 'MIDAS HONORS DAY') + ' 좌석 안내';
@@ -1137,12 +1517,15 @@ let tt; function toast(t) { document.querySelectorAll('.toast').forEach(x => x.r
 /* ---------- storage: artifact db, else this browser ---------- */
 const LK = 'honorsday-seating-v1';
 let db = null, timer, busy = false, again = false;
-const state = () => ({assign: S.assign, extra: S.extra, removed: S.removed, mates: S.mates, url: EV.url || '', entrance: EV.entrance || 'bottom', updated: Date.now()});
+const state = () => ({labels: S.labels, off: S.off, sizes: S.sizes, assign: S.assign, extra: S.extra, removed: S.removed, mates: S.mates, url: EV.url || '', entrance: EV.entrance || 'bottom', updated: Date.now()});
 function apply(d) {
   if (d.assign && typeof d.assign === 'object') S.assign = JSON.parse(JSON.stringify(d.assign));
   if (Array.isArray(d.extra)) S.extra = JSON.parse(JSON.stringify(d.extra));
   if (Array.isArray(d.removed)) S.removed = d.removed.filter(x => typeof x === 'string');
   if (typeof d.mates === 'boolean') S.mates = d.mates;
+  applySizes(d.sizes);
+  applyOff(d.off);
+  applyLabels(d.labels);
   if (d.url) EV.url = d.url;
   if (d.entrance && ENTR[d.entrance]) EV.entrance = d.entrance;
   const ids = new Set(all().map(p => p.id));
@@ -1184,7 +1567,7 @@ async function initStore() {
     try {
       const u = await Promise.race([window.claude.use('user'), new Promise(r => setTimeout(() => r(null), 5000))]);
       if (u && (await u.canEdit()) === false) {
-        U.ro = true;
+        U.ro = true; U.view = 'ov';
         if (snap.exists) apply(snap.data());
         root.innerHTML = '';
         d.doc('plan/current').onSnapshot(sn => { if (sn && sn.exists) { apply(sn.data()); if (document.getElementById('pl')) renderAdmin(); } });
